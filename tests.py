@@ -2,7 +2,7 @@ import unittest
 import model
 
 test_values = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
-test_operators = ['+', '-', '×', '÷']
+test_operators = ['+', '-', '×', '÷', '^']
 
 class TestModel(unittest.TestCase):
     def test_addition(self):
@@ -18,6 +18,7 @@ class TestModel(unittest.TestCase):
     def test_addition_before_adding_values(self):
         self.use_test_input(['+', '5', '='])
         self.assertEqual(model.get_result(), 5)
+        model.reset()
 
     def test_subtraction(self):
         result = self.calculate(['1', '-', '2'])
@@ -27,6 +28,21 @@ class TestModel(unittest.TestCase):
     def test_multiplication(self):
         result = self.calculate(['2', '×', '4'])
         self.assertEqual(result, 8)
+        model.reset()
+
+    def test_power_of_before_other_input(self):
+        self.use_test_input(['^', '2', '='])
+        self.assertEqual(model.get_result(), 0)
+        model.reset()
+
+    def test_power_of(self):
+        self.use_test_input(['5', '^', '2', '='])
+        self.assertEqual(model.get_result(), 25)
+        model.reset()
+
+    def test_power_of_after_equals(self):
+        self.use_test_input(['2', '^', '2', '=', '^', '2', '='])
+        self.assertEqual(model.get_result(), 16)
         model.reset()
 
     def test_division(self):

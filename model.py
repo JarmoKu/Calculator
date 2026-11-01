@@ -112,6 +112,8 @@ def binary_operation(first_operand, second_operand):
             return float(Decimal(first_operand * second_operand))
         case '÷':
             return float(Decimal(first_operand / second_operand))
+        case '^':
+            return float(Decimal(first_operand ** second_operand))
         case _:
             return first_operand
 
