@@ -52,6 +52,10 @@ class CalculatorGUI:
                          command=lambda: self.on_toggle_negative_button_pressed())
         btn1.grid(row=4, column=1, sticky=tk.W + tk.E)
 
+        btn1 = tk.Button(button_frame, text='√', font=('Arial', 18),
+                         command=lambda: self.on_unary_operator_button_pressed('√'))
+        btn1.grid(row=4, column=3, sticky=tk.W + tk.E)
+
         button_frame.pack(fill='x')
 
     @staticmethod
@@ -64,6 +68,8 @@ class CalculatorGUI:
                 display_text = str(model.values[0])
                 if model.current_operator != '':
                     display_text = f'{display_text} {model.current_operator}'
+                elif model.current_operator != '√':
+                    display_text = f'{model.current_operator} {model.values[0]}'
             case 2:
                 display_text = f'{model.values[0]} {model.current_operator} {model.values[1]}'
 
@@ -97,4 +103,11 @@ class CalculatorGUI:
     def on_toggle_negative_button_pressed(self):
         model.sign_change()
         temp_display_text = self.create_string_to_display()
+        self.display_text.set(temp_display_text)
+
+    def on_unary_operator_button_pressed(self, operator):
+        model.on_operator_pressed(operator)
+        model.calculate_unary_operation()
+        result = model.get_result()
+        temp_display_text = f'{self.create_string_to_display()} = {result}'
         self.display_text.set(temp_display_text)

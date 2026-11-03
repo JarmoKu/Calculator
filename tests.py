@@ -2,7 +2,7 @@ import unittest
 import model
 
 test_values = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
-test_operators = ['+', '-', '×', '÷', '^']
+test_operators = ['+', '-', '×', '÷', '^', '√']
 
 class TestModel(unittest.TestCase):
     def test_addition(self):
@@ -55,6 +55,7 @@ class TestModel(unittest.TestCase):
         model.reset()
         self.assertEqual(model.current_operator, '')
         self.assertEqual(model.values, [])
+        model.reset()
 
     def test_decimal_as_first_input(self):
         self.use_test_input(['.'])
@@ -151,6 +152,11 @@ class TestModel(unittest.TestCase):
         self.assertEqual(result, 4)
         model.reset()
 
+    def test_square_root(self):
+        self.use_test_input(['9', '√'])
+        self.assertEqual(model.final_result, 3)
+        model.reset()
+
     @staticmethod
     def use_test_input(test_inputs):
         for test_input in test_inputs:
@@ -159,6 +165,8 @@ class TestModel(unittest.TestCase):
                 continue
             if test_input in test_operators:
                 model.on_operator_pressed(test_input)
+                if test_input == '√':
+                    model.calculate_unary_operation()
                 continue
             match test_input:
                 case '.':

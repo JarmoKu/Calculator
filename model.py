@@ -77,10 +77,16 @@ def on_operator_pressed(operator):
         add_value('0')
     elif len(values) == 2 and current_operator != '':
         calculate_result()
-        temp_result = final_result
-        reset()
-        add_value(temp_result)
+        start_new_calculation_with_previous_result()
+    elif len(values) == 1 and final_result is not None:
+        start_new_calculation_with_previous_result()
     current_operator = operator
+
+
+def start_new_calculation_with_previous_result():
+    temp_result = final_result
+    reset()
+    add_value(temp_result)
 
 
 def calculate_result():
@@ -88,13 +94,9 @@ def calculate_result():
     if len(values) == 0:
         values.append('0')
         final_result = 0
-    first_value = Decimal(values[0])
-    if len(values) == 1:
-        if current_operator == '':
-            final_result = first_value
-        else:
-            final_result = binary_operation(first_value, first_value)
-    second_value = first_value if len(values) == 1 else Decimal(values[1])
+        return
+    first_value = values[0]
+    second_value = first_value if len(values) == 1 else values[1]
     final_result = binary_operation(first_value, second_value)
 
 
@@ -103,19 +105,36 @@ def get_result():
 
 
 def binary_operation(first_operand, second_operand):
+    first_operand = Decimal(first_operand)
+    second_operand = Decimal(second_operand)
     match current_operator:
         case '+':
-            return float(Decimal(first_operand + second_operand))
+            return float(first_operand + second_operand)
         case '-':
-            return float(Decimal(first_operand - second_operand))
+            return float(first_operand - second_operand)
         case '×':
-            return float(Decimal(first_operand * second_operand))
+            return float(first_operand * second_operand)
         case '÷':
-            return float(Decimal(first_operand / second_operand))
+            return float(first_operand / second_operand)
         case '^':
-            return float(Decimal(first_operand ** second_operand))
+            return float(first_operand ** second_operand)
         case _:
-            return first_operand
+            return float(first_operand)
+
+
+def calculate_unary_operation():
+    if len(values) == 0:
+        values.append('0')
+    global final_result
+    final_result = unary_operation()
+
+
+def unary_operation():
+    match current_operator:
+        case '√':
+            return float(Decimal(values[0])) ** 0.5
+        case _:
+            return 0
 
 
 def reset():
