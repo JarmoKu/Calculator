@@ -90,12 +90,12 @@ class CalculatorGUI:
         temp_display_text = f'{self.create_string_to_display()} = {result}'
         self.display_text.set(temp_display_text)
 
-    def on_number_button_pressed(self, value):
+    def on_number_button_pressed(self, value: str):
         model.add_value(value)
         temp_display_text = self.create_string_to_display()
         self.display_text.set(temp_display_text)
 
-    def on_operator_button_pressed(self, operator):
+    def on_operator_button_pressed(self, operator: str):
         model.on_operator_pressed(operator)
         temp_display_text = self.create_string_to_display()
         self.display_text.set(temp_display_text)
@@ -105,7 +105,7 @@ class CalculatorGUI:
         temp_display_text = self.create_string_to_display()
         self.display_text.set(temp_display_text)
 
-    def on_unary_operator_button_pressed(self, operator):
+    def on_unary_operator_button_pressed(self, operator: str):
         model.on_operator_pressed(operator)
         model.calculate_unary_operation()
         result = model.get_result()

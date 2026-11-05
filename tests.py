@@ -133,7 +133,7 @@ class TestModel(unittest.TestCase):
         self.use_test_input(['2', '+', '5', '=', '+/-', '+', '2', '='])
         self.assertEqual(model.get_result(), -5)
         self.use_test_input(['+/-'])
-        self.assertEqual(model.values[0], 5)
+        self.assertEqual(model.values[0], '5')
 
     def test_on_get_result_before_any_values(self):
         model.calculate_result()
@@ -158,7 +158,7 @@ class TestModel(unittest.TestCase):
         model.reset()
 
     @staticmethod
-    def use_test_input(test_inputs):
+    def use_test_input(test_inputs: list[str]):
         for test_input in test_inputs:
             if test_input in test_values:
                 model.add_value(test_input)
@@ -178,7 +178,7 @@ class TestModel(unittest.TestCase):
                 case _:
                     raise ValueError(f'Not a valid input: {test_input}')
 
-    def calculate(self, test_inputs):
+    def calculate(self, test_inputs: list[str]) -> float | int | None:
         self.use_test_input(test_inputs)
         model.calculate_result()
         result = model.get_result()
